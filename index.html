@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Activity</title>
+    <style>
+        body{
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            margin-top: 80px;
+            background-color: rgb(230, 249, 154);
+        }
+        .container{
+            background-color: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border: 1px solid #ccc;
+
+        }
+
+        input{
+            padding: 6px;
+            width: 80%;
+            margin-bottom: 10px;
+        }
+        button{
+            padding: 8px 15px;
+            background-color: orange;
+           
+        }
+
+        output{
+            margin-top: 15px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Electricity Consumption Evaluator</h2>
+        <input type="number" id="consumption" placeholder="Enter kilowatt per hour" min="0" max="10000000000000">
+        <br>
+        <button onclick="evaluateConsumption()">Evaluate Consumption</button>
+        
+        <div class="output">
+            <p id="grade"></p>
+        </div>
+
+    </div>
+    
+    <script>
+        function evaluateConsumption() {
+
+            var electricityConsumption = document.getElementById("consumption").value;
+
+            if (electricityConsumption === ""){
+            alert("Please enter electricity consumption")
+            return;
+        }
+
+         var category ="";
+        if (electricityConsumption >= 0 && electricityConsumption < 100){
+            category = "Lifeline consumer (Discounted Electricity Rates) ";
+        } else if (electricityConsumption >= 100 && electricityConsumption < 200){
+            category = "Low consumption (Normal Residential Rate)";
+        } else if (electricityConsumption >= 200 && electricityConsumption < 300){
+            category = "Average consumption (Typical Electricity Usage)";
+        } else if (electricityConsumption >= 300 && electricityConsumption < 400){
+            category = "High consumption (Higher Electricity Usage)";
+        } else if (electricityConsumption >= 400 && electricityConsumption < 500){
+            category = "Very High consumption (Heavy Electricity Usage)";
+
+        } else {
+            category = "D A M N ! That's a lot of electricity consumption!";
+        }
+
+
+
+
+
+        document.getElementById("grade").innerHTML = "CONSUMPTION: " + electricityConsumption + "KWPH " + category;
+
+        }
+
+    </script>
